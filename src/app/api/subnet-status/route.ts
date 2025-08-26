@@ -1,0 +1,22 @@
+// /app/api/tao-price/route.ts
+import { TaoStatsClient } from "@taostats/sdk";
+
+const client = new TaoStatsClient({
+  apiKey: "tao-b3356594-ccf4-4bbe-a58d-fa59ec2b74cf:b3f91af6",
+});
+
+export async function GET() {
+  try {
+    const price = await client.subnets.getCurrentSubnetPools();
+    return new Response(JSON.stringify(price), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (err) {
+    console.error("Failed to fetch TAO price:", err);
+    return new Response(JSON.stringify({ error: "Failed to fetch TAO price" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+}
